@@ -1,0 +1,62 @@
+# Network 2: same as Network 1 but with a 5Ω resistor in parallel with the 32V source.
+# We model this by adding node f connected to d via a 0Ω wire (df).
+# The 5Ω resistor sits between d and e.
+# The 32V source sits between e and f (so ef, with f connected to d).
+# Nodes: a, b, c, d, e, f
+
+<Resistor>
+Name = ad
+Resistance = 2
+</Resistor>
+
+<Resistor>
+Name = bc
+Resistance = 2
+</Resistor>
+
+<Resistor>
+Name = cd
+Resistance = 1
+</Resistor>
+
+<Resistor>
+Name = ce
+Resistance = 4
+</Resistor>
+
+<Resistor>
+Name = de
+Resistance = 5
+</Resistor>
+
+<Resistor>
+Name = df
+Resistance = 0.0001
+</Resistor>
+
+<Source>
+Name = ef
+Type = Voltage
+Value = 32
+</Source>
+
+<Source>
+Name = ab
+Type = Voltage
+Value = 16
+</Source>
+
+<Loop>
+Name = L1
+Nodes = a,b,c,d
+</Loop>
+
+<Loop>
+Name = L2
+Nodes = c,d,e
+</Loop>
+
+<Loop>
+Name = L3
+Nodes = d,f,e
+</Loop>
